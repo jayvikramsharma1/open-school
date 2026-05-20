@@ -20,9 +20,7 @@ for repo in "${REPOS[@]}"; do
   else
     gh repo create "${ORG}/${repo}" \
       --private \
-      --description "Open School — ${repo}" \
-      --enable-issues \
-      --enable-projects
+      --description "Open School — ${repo}"
     echo "✓ Created ${ORG}/${repo}"
   fi
 done
