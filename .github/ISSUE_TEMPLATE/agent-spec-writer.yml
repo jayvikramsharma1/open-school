@@ -1,0 +1,42 @@
+name: "📝 Spec Writer Task"
+description: OpenAPI spec, JSON Schema, Postgres DDL, or MongoDB collection definition.
+labels: ["agent:spec-writer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**. The agent will act as the Spec Writer role defined in `agent-workflow.md`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 0, step 0.2 — OpenAPI skeleton for service-auth"
+    validations:
+      required: true
+  - type: input
+    id: adr_ref
+    attributes:
+      label: ADR that approved this spec
+      placeholder: "docs/adr/0001-modular-monolith.md"
+    validations:
+      required: false
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverables (check all that apply)
+      placeholder: |
+        - [ ] `open-school-backend/docs/contracts/openapi/service-auth.yaml`
+        - [ ] Flyway migration `V20260520120000__create_users.sql`
+        - [ ] Mongo collection validator `mongo/user.json`
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: "`spectral lint` passes on all OpenAPI files"
+        - label: DDL applies cleanly on a throwaway Postgres 16 container
+        - label: Mongo validators tested with representative seed docs
+        - label: No application code touched
+        - label: PR labelled `review:needed`

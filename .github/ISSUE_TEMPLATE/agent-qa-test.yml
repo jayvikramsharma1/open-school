@@ -1,0 +1,35 @@
+name: "🧪 QA / Test Task"
+description: Write or extend Playwright, Detox, JUnit, or k6 tests.
+labels: ["agent:qa-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `**/e2e/`, `**/*Test.java`, `**/*.spec.ts`, `open-school-backend/load-tests/`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 1, step 1.2 — enrollment flow E2E"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Tests to write
+      placeholder: |
+        - Playwright: signup → enroll → see dashboard
+        - JUnit + Testcontainers: EnrollmentService coverage for edge cases
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: All tests deterministic (seeded data, frozen time)
+        - label: No sleep() calls — proper waits only
+        - label: Playwright / Detox flow passes on CI
+        - label: Coverage delta reported in PR description
+        - label: PR labelled `review:needed`

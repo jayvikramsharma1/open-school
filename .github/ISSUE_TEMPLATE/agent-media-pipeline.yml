@@ -1,0 +1,36 @@
+name: "🎬 Media-Pipeline Task"
+description: S3 uploads, FFmpeg HLS transcoder, CDN, or embed-allowlist change.
+labels: ["agent:media-pipeline"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `open-school-backend/media-worker/`, `infra/terraform/media/`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 1, step 1.6 — S3 pre-signed upload + HLS transcoder"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      placeholder: |
+        - Pre-signed PUT URL endpoint in service-content
+        - FFmpeg HLS ladder (240p/480p/720p)
+        - S3 event → transcoder worker → callback
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: Pre-signed URL TTL ≤ 15 min
+        - label: Magic-number file-type validation server-side
+        - label: "Local test: MinIO + sample MP4 → HLS playlist confirmed"
+        - label: External embed domain checked against allowlist
+        - label: PR labelled `review:needed`

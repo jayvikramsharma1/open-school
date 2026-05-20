@@ -1,0 +1,45 @@
+name: "✍️ Content-Author Task"
+description: Generate curriculum lessons, quizzes, news editions, or parent course modules as MongoDB seed documents.
+labels: ["agent:content-author"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `open-school-backend/mongo/seed/` only.
+        All output goes into `GeneratedContentDraft` — never published directly.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 1, step 1.1 — Grade 1 Math Chapter 1 seed"
+    validations:
+      required: true
+  - type: input
+    id: grade_subject
+    attributes:
+      label: Grade + Subject
+      placeholder: "Grade 1 — Mathematics"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Topics / items to author
+      placeholder: |
+        - Chapter 1, Topic 1: Counting 1–10
+          - 5 DailyPlan entries
+          - 10 QuizBank MCQs (difficulty 1–2)
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: No copyrighted text copied — original lessons only
+        - label: Each lesson maps to a MOE competency code
+        - label: Each quiz item has answerKey + explanation + difficulty
+        - label: JSON validates against Mongo collection schema
+        - label: Passed Eval agent hallucination gate
+        - label: PR labelled `review:needed`

@@ -1,0 +1,36 @@
+name: "📱 Mobile-RN Builder Task"
+description: Implement an Expo React Native screen or feature in apps/mobile.
+labels: ["agent:mobile-rn"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**. Scope is limited to `open-school-frontend/apps/mobile/`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 1, step 1.5 — student dashboard mobile"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      placeholder: |
+        - Screen: `app/(student)/dashboard/index.tsx`
+        - Offline cache: store today's lesson in expo-sqlite
+        - Detox/Maestro smoke flow
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: "`pnpm -F mobile test` passes"
+        - label: Runs on iOS simulator + Android emulator
+        - label: Cold start < 3 s on mid-range Android profile
+        - label: Detox/Maestro smoke flow added
+        - label: Offline cache stores only today's lesson + tomorrow's quiz
+        - label: PR labelled `review:needed`

@@ -1,0 +1,36 @@
+name: "📚 Docs Task"
+description: README, ADR index, API docs site, or runbook update.
+labels: ["agent:docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `docs/`, `**/README.md`. Agent will not touch source code.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 0 — repo README + onboarding guide"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Documents to create / update
+      placeholder: |
+        - `open-school-backend/README.md`
+        - `docs/onboarding.md`
+        - ADR index updated
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: All links resolve
+        - label: Code samples are copy-paste runnable
+        - label: Diátaxis quadrant label present (Tutorial/How-to/Reference/Explanation)
+        - label: "Last reviewed date footer present"
+        - label: PR labelled `review:needed`

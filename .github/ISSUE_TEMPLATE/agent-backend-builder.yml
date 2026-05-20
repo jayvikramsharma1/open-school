@@ -1,0 +1,53 @@
+name: "☕ Backend-Java Builder Task"
+description: Implement a Spring Boot service module (one module per issue).
+labels: ["agent:backend-builder"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**. The agent will act as the Backend-Java Builder for the **one module named below**.
+        It must not touch any other module.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 1, step 1.1 — service-academics ClassStandard seed"
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Target module (exactly one)
+      placeholder: "open-school-backend/service-academics"
+    validations:
+      required: true
+  - type: input
+    id: openapi_spec
+    attributes:
+      label: OpenAPI spec to implement against
+      placeholder: "open-school-backend/docs/contracts/openapi/service-academics.yaml"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope of this task
+      description: List the specific endpoints / entities / jobs to implement.
+      placeholder: |
+        - `GET /class-standards` — list all grades
+        - `ClassStandard` JPA entity + Flyway migration
+        - `ClassStandardRepository` + `ClassStandardService`
+        - Unit + Testcontainers integration tests
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: "`./gradlew :service-academics:build` passes"
+        - label: Spotless + Checkstyle clean
+        - label: Coverage ≥ 70% on service layer (Jacoco)
+        - label: Testcontainers integration test for every new endpoint
+        - label: OpenAPI spec updated if contract changed
+        - label: PR labelled `review:needed`

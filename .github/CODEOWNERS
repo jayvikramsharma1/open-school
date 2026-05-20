@@ -1,0 +1,56 @@
+# CODEOWNERS — Open School
+# Reviewers are humans (or team slugs). The Copilot coding agent respects these
+# by adding `review:needed` to PRs; a human owner must approve before merging.
+# Format: <pattern>  <owner> [<owner> ...]
+
+# Defaults
+*                                              @open-school/platform-leads
+
+# ── Backend modules ──────────────────────────────────────────────────────────
+open-school-backend/common-lib/                @open-school/backend-leads
+open-school-backend/gateway-api/               @open-school/backend-leads @open-school/security
+
+open-school-backend/service-auth/              @open-school/backend-leads @open-school/security
+open-school-backend/service-academics/         @open-school/backend-leads @open-school/curriculum
+open-school-backend/service-content/           @open-school/backend-leads @open-school/content
+open-school-backend/service-assessment/        @open-school/backend-leads @open-school/curriculum
+open-school-backend/service-progress/          @open-school/backend-leads @open-school/curriculum
+open-school-backend/service-news/              @open-school/backend-leads @open-school/content
+open-school-backend/service-parent/            @open-school/backend-leads @open-school/security
+open-school-backend/service-extracurricular/   @open-school/backend-leads @open-school/content
+open-school-backend/service-payment/           @open-school/backend-leads @open-school/security
+open-school-backend/service-notification/      @open-school/backend-leads
+open-school-backend/media-worker/              @open-school/backend-leads @open-school/media
+
+# AI gateway — security + AI reviewers both required
+open-school-backend/service-ai-gateway/        @open-school/backend-leads @open-school/security @open-school/ai
+open-school-backend/ai-sidecar/                @open-school/backend-leads @open-school/ai
+open-school-backend/prompts/                   @open-school/ai @open-school/curriculum
+open-school-backend/evals/                     @open-school/ai
+
+# DB schema — DBA required
+open-school-backend/service-*/src/main/resources/db/migration/   @open-school/dba
+open-school-backend/mongo/                     @open-school/dba
+
+# Seed content — curriculum owners
+open-school-backend/mongo/seed/                @open-school/curriculum @open-school/content
+
+# ── Frontend — Web ────────────────────────────────────────────────────────────
+open-school-frontend/apps/web/                 @open-school/frontend-leads
+open-school-frontend/packages/ui/              @open-school/frontend-leads
+open-school-frontend/packages/api-client/      @open-school/frontend-leads @open-school/backend-leads
+open-school-frontend/packages/i18n/            @open-school/frontend-leads @open-school/curriculum
+
+# ── Frontend — Mobile ─────────────────────────────────────────────────────────
+open-school-frontend/apps/mobile/              @open-school/mobile-leads
+
+# ── Infra + CI ────────────────────────────────────────────────────────────────
+infra/                                         @open-school/devops @open-school/security
+.github/workflows/                             @open-school/devops @open-school/security
+infra/terraform/                               @open-school/devops
+
+# ── Project governance (humans only — agents must not self-modify) ─────────────
+.github/copilot-instructions.md                @open-school/platform-leads
+.github/CODEOWNERS                             @open-school/platform-leads
+plan.md                                        @open-school/platform-leads
+agent-workflow.md                              @open-school/platform-leads

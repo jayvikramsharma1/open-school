@@ -1,0 +1,43 @@
+name: "🏛️ Architect Task"
+description: ADR, module boundary, sequence diagram, or contract design task.
+labels: ["agent:architect"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**. The agent will pick up the `agent:architect` label and act as the Architect role defined in `agent-workflow.md`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      description: Which step in plan.md does this cover? (e.g. "Phase 0, step 0.2")
+      placeholder: "Phase 0, step 0.2"
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Deliverable
+      description: What ADR / diagram / contract sketch is needed?
+      placeholder: |
+        - ADR: `docs/adr/0001-modular-monolith.md`
+        - Mermaid sequence diagram for auth flow
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & constraints
+      description: Any specific decisions or constraints to honour.
+    validations:
+      required: false
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: ADR file created in `docs/adr/` using Nygard format
+        - label: Mermaid diagram included
+        - label: "Follow-up builder tasks listed at bottom of ADR"
+        - label: No production code touched
+        - label: PR labelled `review:needed`

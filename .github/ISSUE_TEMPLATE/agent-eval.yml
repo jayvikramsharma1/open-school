@@ -1,0 +1,29 @@
+name: "📊 Eval Task"
+description: Run translation BLEU/chrF gate, math-solver eval, or model-switch eval harness.
+labels: ["agent:eval"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `open-school-backend/evals/`, `scripts/eval-*.sh`.
+  - type: textarea
+    id: scope
+    attributes:
+      label: What to evaluate
+      placeholder: |
+        - Run translation eval against candidate model: `claude-sonnet-4.5`
+        - Compare BLEU/chrF vs current baseline
+        - Report pass/fail per language
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: Eval run logged to `evals/runs/<timestamp>.json`
+        - label: Report at `evals/reports/<task-id>.md` with metrics + verdict
+        - label: Cost per run reported
+        - label: Content PR or model switch blocked if gate fails
+        - label: PR labelled `review:needed`

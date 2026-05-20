@@ -1,0 +1,35 @@
+name: "⚙️ DevOps / Infra Task"
+description: Docker, docker-compose, K8s, GitHub Actions, Terraform, or secrets change.
+labels: ["agent:devops"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `infra/`, `.github/workflows/`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 0, step 0.3 — docker-compose.dev.yml"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      placeholder: |
+        - Add Keycloak service to docker-compose.dev.yml
+        - Add GitHub Actions job: backend-ci (build + test + lint)
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: "`docker compose -f infra/docker-compose.dev.yml config` validates"
+        - label: Images run as non-root user (USER 1000)
+        - label: No secrets committed — all via env-var or Secrets Manager
+        - label: Resource limits set on every K8s deployment (if applicable)
+        - label: PR labelled `review:needed`

@@ -1,0 +1,36 @@
+name: "🗄️ DB-Schema Task"
+description: Flyway migration, MongoDB collection validator, or seed data.
+labels: ["agent:db-schema"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**. Scope: `*/db/migration/` and `open-school-backend/mongo/`.
+        **Never edit existing migrations.**
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 0, step 0.3 — baseline schema for service-auth"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Deliverables
+      placeholder: |
+        - Flyway: `V20260520120000__create_users.sql`
+        - Mongo validator: `mongo/curriculum_doc.json`
+        - Seed: `mongo/seed/grade1_math_chapter1.json`
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: Migration applies cleanly on a fresh Postgres 16 container
+        - label: Rollback runbook comment at top of migration file
+        - label: Mongo validator tested with representative seed doc
+        - label: No application code touched
+        - label: PR labelled `review:needed`

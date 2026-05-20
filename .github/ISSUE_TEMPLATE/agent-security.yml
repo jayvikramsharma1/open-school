@@ -1,0 +1,29 @@
+name: "🔒 Security / Compliance Task"
+description: Threat model, ZAP scan, Snyk audit, RBAC review, or DPDP compliance check. Has BLOCKING VETO.
+labels: ["agent:security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        The Security agent has **blocking veto** on any PR touching auth, payments, or minor data.
+        Scope: `open-school-backend/security/` + cross-cutting review.
+  - type: input
+    id: pr_or_feature
+    attributes:
+      label: PR URL or feature name to review
+      placeholder: "PR #42 — service-payment Razorpay webhook"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Security checklist
+      options:
+        - label: STRIDE threat model produced
+        - label: Snyk scan — no new HIGH/CRITICAL
+        - label: Semgrep (OWASP + Spring/React rules) clean
+        - label: No secrets or PII in code / logs / prompts
+        - label: DPDP-Act impact assessed
+        - label: Parental consent flow verified (if minor data touched)
+        - label: Razorpay webhook HMAC verified (if payment touched)

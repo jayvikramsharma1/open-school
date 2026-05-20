@@ -1,0 +1,40 @@
+name: "🤖 AI-Integration Task"
+description: LlmClient interface, provider adapters, sidecar, or prompt library change.
+labels: ["agent:ai-integration", "security:review-required"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**.
+        Scope: `open-school-backend/service-ai-gateway/`, `open-school-backend/ai-sidecar/`, `open-school-backend/prompts/`.
+        ⚠️ All AI-integration PRs automatically require Security review.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 2, step 2.1 — LlmClient + OpenAiAdapter"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      placeholder: |
+        - Add `AnthropicAdapter` implementing `LlmClient`
+        - Update `ACTIVE_LLM_PROVIDER` routing in `LlmConfig`
+        - Add unit test with mock + Testcontainers Ollama integration test
+        - Update eval harness if golden tasks affected
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: No direct provider SDK calls outside the adapter class
+        - label: "`ACTIVE_LLM_MODEL` never hard-coded"
+        - label: Redis cache key includes model_id
+        - label: Trace log entry for every call (ai_traces Mongo collection)
+        - label: Testcontainers Ollama integration test passes
+        - label: Security review requested (`security:review-required` label present)
+        - label: PR labelled `review:needed`

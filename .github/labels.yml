@@ -1,0 +1,133 @@
+# .github/labels.yml
+# Apply to a repo with:
+#   gh label create --force $(yq e '.[] | [.name, .color, .description] | @csv' labels.yml)
+# Or use the setup-github.sh script in scripts/
+
+# ── Agent-role labels ─────────────────────────────────────────────────────────
+- name: "agent:orchestrator"
+  color: "0075ca"
+  description: "Orchestrator — updates docs/agent-tasks.md only"
+
+- name: "agent:architect"
+  color: "0075ca"
+  description: "Architect — ADRs and module boundary decisions"
+
+- name: "agent:spec-writer"
+  color: "0075ca"
+  description: "Spec Writer — OpenAPI, DDL, Mongo validators"
+
+- name: "agent:backend-builder"
+  color: "0075ca"
+  description: "Backend-Java Builder — one service module per issue"
+
+- name: "agent:frontend-web"
+  color: "0075ca"
+  description: "Frontend-Web Builder — apps/web"
+
+- name: "agent:mobile-rn"
+  color: "0075ca"
+  description: "Mobile-RN Builder — apps/mobile"
+
+- name: "agent:db-schema"
+  color: "0075ca"
+  description: "DB-Schema Agent — migrations + Mongo validators"
+
+- name: "agent:ai-integration"
+  color: "0075ca"
+  description: "AI-Integration Agent — service-ai-gateway, sidecar, prompts"
+
+- name: "agent:media-pipeline"
+  color: "0075ca"
+  description: "Media-Pipeline Agent — media-worker + CDN infra"
+
+- name: "agent:devops"
+  color: "0075ca"
+  description: "DevOps/Infra Agent — infra/, .github/workflows/"
+
+- name: "agent:content-author"
+  color: "0075ca"
+  description: "Content-Author Agent — mongo/seed/ only"
+
+- name: "agent:reviewer"
+  color: "0075ca"
+  description: "Reviewer Agent — read-only PR review"
+
+- name: "agent:qa-test"
+  color: "0075ca"
+  description: "QA/Test Agent — E2E, integration, load tests"
+
+- name: "agent:security"
+  color: "0075ca"
+  description: "Security/Compliance Agent — blocking veto on auth/payment/minor-data"
+
+- name: "agent:docs"
+  color: "0075ca"
+  description: "Docs Agent — docs/, READMEs"
+
+- name: "agent:eval"
+  color: "0075ca"
+  description: "Eval Agent — evals/, eval scripts"
+
+# ── Phase labels ─────────────────────────────────────────────────────────────
+- name: "phase:0"
+  color: "bfd4f2"
+  description: "Phase 0 — Foundations (repos, infra, auth, skeleton)"
+
+- name: "phase:1"
+  color: "bfd4f2"
+  description: "Phase 1 — MVP"
+
+- name: "phase:2"
+  color: "bfd4f2"
+  description: "Phase 2 — V1 (AI translation, media, parent courses)"
+
+- name: "phase:3"
+  color: "bfd4f2"
+  description: "Phase 3 — V2 (extracurricular, evals, polish)"
+
+# ── Status labels ─────────────────────────────────────────────────────────────
+- name: "status:blocked"
+  color: "e4e669"
+  description: "Blocked — waiting on upstream task or decision"
+
+- name: "status:needs-human"
+  color: "d93f0b"
+  description: "Agent stopped — needs human judgement or 3× test failures"
+
+- name: "status:in-review"
+  color: "0e8a16"
+  description: "PR open and awaiting review"
+
+- name: "status:done"
+  color: "0e8a16"
+  description: "Merged and verified"
+
+# ── Review / security labels ──────────────────────────────────────────────────
+- name: "review:needed"
+  color: "fbca04"
+  description: "PR opened — needs reviewer sign-off before merge"
+
+- name: "security:review-required"
+  color: "b60205"
+  description: "Auth / payment / minor-data touched — Security agent must approve"
+
+# ── Type labels ───────────────────────────────────────────────────────────────
+- name: "type:feature"
+  color: "a2eeef"
+  description: "New feature"
+
+- name: "type:bug"
+  color: "d73a4a"
+  description: "Bug fix"
+
+- name: "type:chore"
+  color: "cccccc"
+  description: "Refactor, dependency update, or housekeeping"
+
+- name: "type:docs"
+  color: "0075ca"
+  description: "Documentation only"
+
+- name: "type:security"
+  color: "b60205"
+  description: "Security fix or hardening"

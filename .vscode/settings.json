@@ -1,0 +1,8 @@
+{
+  "chat.modeFilesLocations": {
+    ".github/chatmodes": true
+  },
+  "chat.promptFilesLocations": {
+    ".github/prompts": true
+  }
+}

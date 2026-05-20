@@ -1,0 +1,46 @@
+name: "🌐 Frontend-Web Builder Task"
+description: Implement a Next.js page, route group, or component in apps/web.
+labels: ["agent:frontend-web"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Assign this issue to **@copilot**. The agent will act as the Frontend-Web Builder.
+        Scope is limited to `open-school-frontend/apps/web/`.
+  - type: input
+    id: plan_ref
+    attributes:
+      label: plan.md reference
+      placeholder: "Phase 1, step 1.5 — student dashboard Today's Lesson card"
+    validations:
+      required: true
+  - type: input
+    id: route_group
+    attributes:
+      label: Route group
+      placeholder: "(student) | (parent) | (teacher) | (admin)"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      placeholder: |
+        - Page: `app/(student)/dashboard/page.tsx`
+        - Component: `TodaysLessonCard`
+        - API client calls: `GET /daily-plans/today`
+        - i18n keys to add
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definition of Done
+      options:
+        - label: "`pnpm -F web build` passes"
+        - label: ESLint + Prettier clean
+        - label: All strings via `next-intl` (no hard-coded text)
+        - label: WCAG 2.1 AA — axe-core scan passes
+        - label: Playwright E2E test added/updated
+        - label: Lighthouse perf ≥ 90
+        - label: PR labelled `review:needed`
